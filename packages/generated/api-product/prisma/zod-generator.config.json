@@ -1,0 +1,20 @@
+{
+  "mode": "minimal",
+  "pureModels": true,
+  "variants": {
+    "pure": {
+      "enabled": true
+    },
+    "input": {
+      "enabled": true
+    },
+    "result": {
+      "enabled": false
+    }
+  },
+  "emit": {
+    "objects": false,
+    "crud": false,
+    "variants": true
+  }
+}

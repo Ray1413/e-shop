@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": [
+    "**/prisma/dist/zod-generator/**/*"
+  ],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "declaration": true,
+    "types": [
+      "node"
+    ],
+  }
+}

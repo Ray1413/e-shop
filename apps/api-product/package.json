@@ -1,0 +1,44 @@
+{
+  "name": "api-product",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "pnpm dev:tsup",
+    "dev:tsx": "tsx watch --clear-screen=false server.ts",
+    "dev:tsup": "tsup  --watch ./src --watch server.ts",
+    "dev:tsdown": "tsdown --watch ./src --watch server.ts",
+    "build": "pnpm build:tsup",
+    "build:tsup": "tsup",
+    "build:tsdown": "tsdown",
+    "start": "node dist/server.js",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "generate-openapi": "tsx generate-openapi.ts",
+    "generate": "pnpm db:generate && pnpm generate-openapi",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@asteasolutions/zod-to-openapi": "^8.1.0",
+    "@hono/node-server": "^1.19.0",
+    "@hono/swagger-ui": "^0.5.2",
+    "@hono/zod-openapi": "catalog:",
+    "@internal/common": "workspace:*",
+    "@internal/generated": "workspace:*",
+    "@scalar/hono-api-reference": "^0.9.16",
+    "hono": "^4.9.4",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "openapi-typescript": "catalog:",
+    "tsdown": "catalog:",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

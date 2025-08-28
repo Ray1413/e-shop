@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "api-product docs"
+  },
+  "components": {
+    "schemas": {
+      "GetVersionResult": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "0.0.0"
+          }
+        },
+        "required": [
+          "version"
+        ]
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/api/v1/version": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Get the version of application.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetVersionResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,57 +1,31 @@
 {
   "name": "e-shop-react-router",
-  "version": "0.2.2",
-  "private": true,
-  "type": "module",
+  "version": "1.0.0",
+  "private": "true",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
   "scripts": {
-    "build": "react-router build",
-    "dev": "react-router dev",
-    "start": "react-router-serve ./build/server/index.js",
-    "serve": "npx serve ./build/client",
-    "preview": "npm run build && npm run start",
-    "typecheck": "react-router typegen && tsc",
-    "db:generate": "prisma generate",
-    "db:push": "prisma db push"
+    "dev": "pnpm --filter {apps/*} dev",
+    "build": "pnpm --filter {apps/*} build",
+    "typecheck": "pnpm --filter {apps/*} typecheck",
+    "generate": "pnpm --filter {apps/*} generate",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ray1413/e-shop.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ray1413/e-shop/issues"
+  },
+  "homepage": "https://github.com/Ray1413/e-shop#readme",
+  "description": "",
   "dependencies": {
-    "@hookform/resolvers": "^5.2.1",
-    "@prisma/client": "6.13.0",
-    "@radix-ui/react-alert-dialog": "^1.1.14",
-    "@radix-ui/react-collapsible": "^1.1.11",
-    "@radix-ui/react-dialog": "^1.1.15",
-    "@radix-ui/react-label": "^2.1.7",
-    "@radix-ui/react-navigation-menu": "^1.2.13",
-    "@radix-ui/react-separator": "^1.1.7",
-    "@radix-ui/react-slot": "^1.2.3",
-    "@react-router/fs-routes": "^7.7.1",
-    "@react-router/node": "^7.7.1",
-    "@react-router/serve": "^7.7.1",
-    "@tanem/react-nprogress": "^5.0.55",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "embla-carousel-autoplay": "^8.6.0",
-    "embla-carousel-react": "^8.6.0",
-    "isbot": "^5.1.27",
-    "lucide-react": "^0.534.0",
-    "prisma": "^6.13.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-hook-form": "^7.62.0",
-    "react-router": "^7.7.1",
-    "tailwind-merge": "^3.3.1",
-    "zod": "^4.0.14"
-  },
-  "devDependencies": {
-    "@react-router/dev": "^7.7.1",
-    "@tailwindcss/vite": "^4.1.4",
-    "@types/node": "^20",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "prettier": "^3.6.2",
-    "tailwindcss": "^4.1.4",
-    "tw-animate-css": "^1.3.6",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.3",
-    "vite-tsconfig-paths": "^5.1.4"
+    "prettier": "catalog:"
   }
 }
