@@ -8,11 +8,11 @@
     "pnpm": ">=10"
   },
   "scripts": {
-    "dev": "pnpm dev:tsup",
+    "dev": "pnpm dev:tsdown",
     "dev:tsx": "tsx watch --clear-screen=false server.ts",
     "dev:tsup": "tsup  --watch ./src --watch server.ts",
     "dev:tsdown": "tsdown --watch ./src --watch server.ts",
-    "build": "pnpm build:tsup",
+    "build": "pnpm build:tsdown",
     "build:tsup": "tsup",
     "build:tsdown": "tsdown",
     "start": "node dist/server.js",

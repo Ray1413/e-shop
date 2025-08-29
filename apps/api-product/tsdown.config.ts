@@ -8,10 +8,10 @@ export default defineConfig((options) => {
     entry: ["server.ts"],
     format: "esm",
     noExternal: [/@internal\/(?!generated\b)/],
-    outDir: "build",
+    outDir: "dist",
     clean: !options.watch,
     skipNodeModulesBundle: true,
-    onSuccess: !options.watch ? undefined : "node build/server.js",
+    onSuccess: !options.watch ? undefined : "node dist/server.js",
     env: {
       __APP_VERSION__: fullVersion,
     },
