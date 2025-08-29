@@ -1,8 +1,13 @@
-import { CategoryTreeItemSchema } from "@/lib/schemas/category.schema";
-import { getCategoryTree } from "@/lib/services/category.service";
 import { createRouter } from "@/lib/utils/createRouter";
 import { createRoute } from "@hono/zod-openapi";
 import { z } from "@hono/zod-openapi";
+import {
+  CategoryTreeSchema,
+  CategoryTreeParamsSchema,
+} from "@internal/common/api-product/schemas/category.schema.js";
+import { getCategoryTree } from "@internal/common/api-product/services/category.service.js";
+
+export const tags = ["Category"];
 
 export const categoryRoute = createRouter()
   //
@@ -14,18 +19,17 @@ export const categoryRoute = createRouter()
   .openapi(
     // Route config
     createRoute({
-      method: "get",
       path: "/tree/{categoryCode}",
+      method: "get",
+      tags,
       request: {
-        params: z.object({
-          categoryCode: z.string().openapi({ example: "AA11000000000" }),
-        }),
+        params: CategoryTreeParamsSchema,
       },
       responses: {
         200: {
           content: {
             "application/json": {
-              schema: z.array(CategoryTreeItemSchema),
+              schema: CategoryTreeSchema.array(),
             },
           },
           description: "Get category tree",

@@ -34,6 +34,23 @@ import { CategoryModelSchema } from "@internal/generated/api-product/prisma/zod-
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
+export const CategoryTreeParamsSchema = z.object({
+  categoryCode: z.string().openapi({
+    param: {
+      examples: {
+        supermarket: {
+          description: "Supermarket categories",
+          value: "AA11000000000",
+        },
+        "personal-care-and-health": {
+          description: "Personal care and health categories",
+          value: "AA13000000000",
+        },
+      },
+    },
+  }),
+});
+
 const CategoryModelSchemaPick = CategoryModelSchema.pick({
   id: true,
   code: true,
@@ -43,7 +60,7 @@ const CategoryModelSchemaPick = CategoryModelSchema.pick({
   count: true,
 });
 
-export const CategoryTreeItemSchema = z
+export const CategoryTreeSchema = z
   .object({
     id: z.number().openapi({ example: 1 }),
     code: z.string(),
@@ -55,16 +72,16 @@ export const CategoryTreeItemSchema = z
   .extend({
     defaultOpen: z.boolean().optional().openapi({ example: "false" }),
     get children() {
-      return z.array(CategoryTreeItemSchema).openapi({
+      return z.array(CategoryTreeSchema).openapi({
         description: "Category list",
         type: "array",
         items: {
           type: "object",
-          $ref: "#/components/schemas/CategoryTreeItemSchema",
+          $ref: "#/components/schemas/CategoryTree",
         },
       });
     },
   })
-  .openapi("CategoryTreeItemSchema", { description: "Category" });
+  .openapi("CategoryTree", { description: "Category tree list" });
 
-export type CategoryTreeItemSchemaType = z.infer<typeof CategoryTreeItemSchema>;
+export type TCategoryTreeSchema = z.infer<typeof CategoryTreeSchema>;

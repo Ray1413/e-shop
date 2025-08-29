@@ -1,6 +1,6 @@
-import type { CategoryTreeItemSchemaType } from "@/lib/schemas/category.schema";
 import type { Prisma } from "@internal/generated/api-product/prisma/client/index.js";
-import { prisma } from "@/lib/utils/prismaClient";
+import { prisma } from "../prismaClient";
+import type { TCategoryTreeSchema } from "../schemas/category.schema";
 
 export const getCategoryTree = async (mainCategoryCode: string, subCategoryCode?: string) => {
   const whereInput: Prisma.CategoryWhereInput = {
@@ -22,11 +22,11 @@ export const getCategoryTree = async (mainCategoryCode: string, subCategoryCode?
     },
   });
 
-  const getChildren = (treeItem: CategoryTreeItemSchemaType) => {
+  const getChildren = (treeItem: TCategoryTreeSchema) => {
     const list = categoryList
       .filter((cate) => treeItem.code == cate.parentCode)
       .map(
-        (item): CategoryTreeItemSchemaType => ({
+        (item): TCategoryTreeSchema => ({
           ...item,
           children: [],
         }),
@@ -47,7 +47,7 @@ export const getCategoryTree = async (mainCategoryCode: string, subCategoryCode?
     return { list, selected };
   };
 
-  const result: CategoryTreeItemSchemaType[] = categoryList
+  const result: TCategoryTreeSchema[] = categoryList
     // .filter((item) => item.level == 0)
     .filter((item) => item.code == mainCategoryCode)
     .map((item) => ({ ...item, children: [] }));
