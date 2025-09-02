@@ -1,6 +1,5 @@
 import { createRouter } from "@/lib/utils/createRouter";
 import { createRoute } from "@hono/zod-openapi";
-import { z } from "@hono/zod-openapi";
 import {
   CategoryTreeSchema,
   CategoryTreeParamsSchema,

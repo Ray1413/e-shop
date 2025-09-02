@@ -16,10 +16,8 @@
     "build:tsup": "tsup",
     "build:tsdown": "tsdown",
     "start": "node dist/server.js",
-    "db:push": "prisma db push",
-    "db:generate": "prisma generate",
+    "generate": "pnpm generate-openapi",
     "generate-openapi": "tsx generate-openapi.ts",
-    "generate": "pnpm db:generate && pnpm generate-openapi",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
