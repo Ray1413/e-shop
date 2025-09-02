@@ -5,7 +5,7 @@ export default defineConfig((options) => {
     entry: ["api-product/prisma/dist/zod-generator/schemas/index.ts"],
     format: "esm",
     dts: true,
-    outDir: "api-product/prisma/dist/zod-generator-tsup-build",
+    outDir: "api-product/prisma/dist/zod-generator-build",
     clean: !options.watch,
     skipNodeModulesBundle: true,
   };

@@ -9,17 +9,18 @@
     "pnpm": ">=10"
   },
   "scripts": {
+    "build": "pnpm build:tsdown",
     "build:tsup": "pnpm tsup",
     "build:tsdown": "pnpm tsdown",
     "db:product:push": "prisma db push --schema=./api-product/prisma/schema.prisma",
     "db:product:generate": "prisma generate --schema=./api-product/prisma/schema.prisma",
-    "generate": "pnpm db:product:generate && pnpm build:tsup",
+    "generate": "pnpm db:product:generate && pnpm build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "exports": {
     "./api-product/openapi/*": "./api-product/openapi/*",
     "./api-product/prisma/client/*": "./api-product/prisma/dist/client/*",
-    "./api-product/prisma/zod-generator/*": "./api-product/prisma/dist/zod-generator-tsup-build/*"
+    "./api-product/prisma/zod-generator/*": "./api-product/prisma/dist/zod-generator-build/*"
   },
   "keywords": [],
   "author": "",
