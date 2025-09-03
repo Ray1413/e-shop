@@ -35,20 +35,37 @@ import { CategoryModelSchema } from "@internal/generated/api-product/prisma/zod-
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
 export const CategoryTreeParamsSchema = z.object({
-  categoryCode: z.string().openapi({
+  mainCategoryCode: z.string().openapi({
     param: {
       examples: {
-        supermarket: {
+        "Supermarket categories": {
           description: "Supermarket categories",
           value: "AA11000000000",
         },
-        "personal-care-and-health": {
+        "Personal care and health categories": {
           description: "Personal care and health categories",
           value: "AA13000000000",
         },
       },
     },
   }),
+  subCategoryCode: z
+    .string()
+    .optional()
+    .openapi({
+      param: {
+        examples: {
+          "水果 蔬菜 鮮花": {
+            description: "水果 蔬菜 鮮花",
+            value: "AA11080000000",
+          },
+          護膚用品: {
+            description: "護膚用品",
+            value: "AA13100000000",
+          },
+        },
+      },
+    }),
 });
 
 const CategoryModelSchemaPick = CategoryModelSchema.pick({

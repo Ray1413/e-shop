@@ -34,7 +34,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/categories/tree/{categoryCode}": {
+    "/api/v1/categories/tree": {
         parameters: {
             query?: never;
             header?: never;
@@ -43,11 +43,12 @@ export interface paths {
         };
         get: {
             parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    categoryCode: string;
+                query: {
+                    mainCategoryCode: string;
+                    subCategoryCode?: string;
                 };
+                header?: never;
+                path?: never;
                 cookie?: never;
             };
             requestBody?: never;

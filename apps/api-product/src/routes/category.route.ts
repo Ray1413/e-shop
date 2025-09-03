@@ -18,11 +18,11 @@ export const categoryRoute = createRouter()
   .openapi(
     // Route config
     createRoute({
-      path: "/tree/{categoryCode}",
+      path: "/tree",
       method: "get",
       tags,
       request: {
-        params: CategoryTreeParamsSchema,
+        query: CategoryTreeParamsSchema,
       },
       responses: {
         200: {
@@ -37,8 +37,8 @@ export const categoryRoute = createRouter()
     }),
     // Route handler
     async (c) => {
-      const { categoryCode = "AA11000000000" } = c.req.param();
-      const categoryTree = await getCategoryTree(categoryCode);
+      const { mainCategoryCode, subCategoryCode } = c.req.valid("query");
+      const categoryTree = await getCategoryTree(mainCategoryCode, subCategoryCode);
       return c.json(categoryTree, 200);
     },
   );

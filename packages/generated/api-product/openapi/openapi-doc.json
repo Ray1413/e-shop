@@ -196,7 +196,7 @@
         }
       }
     },
-    "/api/v1/categories/tree/{categoryCode}": {
+    "/api/v1/categories/tree": {
       "get": {
         "tags": [
           "Category"
@@ -208,17 +208,35 @@
             },
             "required": true,
             "examples": {
-              "supermarket": {
+              "Supermarket categories": {
                 "description": "Supermarket categories",
                 "value": "AA11000000000"
               },
-              "personal-care-and-health": {
+              "Personal care and health categories": {
                 "description": "Personal care and health categories",
                 "value": "AA13000000000"
               }
             },
-            "name": "categoryCode",
-            "in": "path"
+            "name": "mainCategoryCode",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "examples": {
+              "水果 蔬菜 鮮花": {
+                "description": "水果 蔬菜 鮮花",
+                "value": "AA11080000000"
+              },
+              "護膚用品": {
+                "description": "護膚用品",
+                "value": "AA13100000000"
+              }
+            },
+            "name": "subCategoryCode",
+            "in": "query"
           }
         ],
         "responses": {
