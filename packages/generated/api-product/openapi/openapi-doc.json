@@ -6,7 +6,162 @@
   },
   "components": {
     "schemas": {
-      "GetVersionResult": {
+      "CategoryTree": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parentCode": {
+            "type": "string"
+          },
+          "level": {
+            "type": "number"
+          },
+          "count": {
+            "type": "number"
+          },
+          "defaultOpen": {
+            "type": "boolean",
+            "example": "false"
+          },
+          "children": {
+            "type": "array",
+            "description": "Category list",
+            "items": {
+              "type": "object",
+              "$ref": "#/components/schemas/CategoryTree"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "parentCode",
+          "level",
+          "count",
+          "children"
+        ],
+        "description": "Category tree list"
+      },
+      "PaginationResponse": {
+        "type": "object",
+        "properties": {
+          "searchKeyword": {
+            "type": "string"
+          },
+          "currentPage": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "default": 1,
+            "description": "Start from 1 (e.g. 1, 2, 3)"
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "default": 20,
+            "enum": [
+              20,
+              40,
+              60
+            ]
+          },
+          "sortField": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "totalItem": {
+            "type": "integer"
+          },
+          "totalPage": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "totalItem",
+          "totalPage"
+        ]
+      },
+      "ProductListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "brandName": {
+                  "type": "string"
+                },
+                "averageRating": {
+                  "type": "number"
+                },
+                "numberOfReviews": {
+                  "type": "integer"
+                },
+                "salesNumberString": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "code",
+                "name",
+                "summary",
+                "imageUrl",
+                "brandName",
+                "averageRating",
+                "numberOfReviews",
+                "salesNumberString",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponse"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "VersionInfo": {
         "type": "object",
         "properties": {
           "version": {
@@ -24,13 +179,159 @@
   "paths": {
     "/api/v1/version": {
       "get": {
+        "tags": [
+          "Version"
+        ],
         "responses": {
           "200": {
             "description": "Get the version of application.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetVersionResult"
+                  "$ref": "#/components/schemas/VersionInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories/tree/{categoryCode}": {
+      "get": {
+        "tags": [
+          "Category"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "examples": {
+              "supermarket": {
+                "description": "Supermarket categories",
+                "value": "AA11000000000"
+              },
+              "personal-care-and-health": {
+                "description": "Personal care and health categories",
+                "value": "AA13000000000"
+              }
+            },
+            "name": "categoryCode",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get category tree",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryTree"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "tags": [
+          "Product"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "examples": {
+              "supermarket": {
+                "description": "Supermarket categories",
+                "value": "AA11000000000"
+              },
+              "personal-care-and-health": {
+                "description": "Personal care and health categories",
+                "value": "AA13000000000"
+              }
+            },
+            "name": "categoryCode",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "searchKeyword",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "default": 1,
+              "description": "Start from 1 (e.g. 1, 2, 3)"
+            },
+            "required": false,
+            "description": "Start from 1 (e.g. 1, 2, 3)",
+            "name": "currentPage",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "default": 20,
+              "enum": [
+                20,
+                40,
+                60
+              ]
+            },
+            "required": false,
+            "name": "pageSize",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name",
+                "price",
+                "averageRating"
+              ]
+            },
+            "required": false,
+            "name": "sortField",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "required": false,
+            "name": "sortOrder",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get product list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductListResponse"
                 }
               }
             }
