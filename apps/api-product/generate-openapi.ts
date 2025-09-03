@@ -20,6 +20,6 @@ const doc = generator.generateDocument(openapiConfig);
 const docContent = JSON.stringify(doc, null, 2);
 fs.writeFileSync("../../packages/generated/api-product/openapi/openapi-doc.json", docContent);
 
-const ast = await openapiTS(docContent);
+const ast = await openapiTS(docContent, { rootTypes: true, rootTypesNoSchemaPrefix: true });
 const schemaContent = astToString(ast);
 fs.writeFileSync("../../packages/generated/api-product/openapi/openapi-schema.ts", schemaContent);

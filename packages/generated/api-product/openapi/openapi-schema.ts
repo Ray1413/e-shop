@@ -177,5 +177,9 @@ export interface components {
     headers: never;
     pathItems: never;
 }
+export type CategoryTree = components['schemas']['CategoryTree'];
+export type PaginationResponse = components['schemas']['PaginationResponse'];
+export type ProductListResponse = components['schemas']['ProductListResponse'];
+export type VersionInfo = components['schemas']['VersionInfo'];
 export type $defs = Record<string, never>;
 export type operations = Record<string, never>;
