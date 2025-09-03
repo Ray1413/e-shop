@@ -1,9 +1,6 @@
 import { z } from "@hono/zod-openapi";
-import {
-  categoryCodeSchema,
-  PaginationRequestSchema,
-  PaginationResponseSchema,
-} from "./_common.schema";
+import { categoryCodeSchema } from "./_common.schema";
+import { PaginationRequestSchema, PaginationResponseSchema } from "./pagination.schema";
 import {
   ProductModelSchema,
   ProductScalarFieldEnumSchema,

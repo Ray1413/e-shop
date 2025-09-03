@@ -1,7 +1,11 @@
 import type { Prisma } from "@internal/generated/api-product/prisma/client/index.js";
 import { prisma } from "../prismaClient";
-import type { TPaginationRequestSchema } from "../schemas/_common.schema";
-import { convertPaginaton, defaultSortField, defaultSortOrder } from "../../utils/pagination";
+import {
+  convertPaginaton,
+  defaultSortField,
+  defaultSortOrder,
+  type TPaginationRequestSchema,
+} from "../schemas/pagination.schema";
 
 export const getProductList = async (
   categoryCode: string,

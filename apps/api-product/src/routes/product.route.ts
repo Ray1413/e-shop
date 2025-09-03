@@ -10,7 +10,7 @@ import {
   defaultSearchKeyword,
   defaultSortField,
   defaultSortOrder,
-} from "@internal/common/utils/pagination.js";
+} from "@internal/common/api-product/schemas/pagination.schema.js";
 
 export const tags = ["Product"];
 
@@ -37,7 +37,7 @@ export const productRoute = createRouter()
               schema: ProductListResponseSchema,
             },
           },
-          description: "Get category tree",
+          description: "Get product list",
         },
       },
     }),
