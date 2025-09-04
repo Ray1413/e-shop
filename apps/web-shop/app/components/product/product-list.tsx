@@ -1,8 +1,8 @@
 import React from "react";
 import { Separator } from "@/components/shadcn/ui/separator";
 import PaginationBar from "@/components/pagination-bar";
-import type { Pagination } from "@/lib/.server/loaders/product-list.loader";
-import type { ProcuctItem } from "@/lib/schemas/product.schema";
+import type { TPaginationResponseSchema } from "@internal/common/api-product/schemas/pagination.schema.js";
+import type { TProductSchema } from "@internal/common/api-product/schemas/product.schema.js";
 import { Star, StarHalf } from "lucide-react";
 import { useNavigation } from "react-router";
 import { cn } from "@/components/shadcn/lib/utils";
@@ -11,8 +11,8 @@ export default function ProductList({
   pagination,
   list,
 }: {
-  pagination: Pagination;
-  list: ProcuctItem[];
+  pagination: TPaginationResponseSchema;
+  list: TProductSchema[];
 }) {
   const anchorRef = React.useRef<HTMLDivElement>(null);
   const navigation = useNavigation();
@@ -45,7 +45,7 @@ export default function ProductList({
   );
 }
 
-function ListItem({ className, item }: { className?: string; item: ProcuctItem }) {
+function ListItem({ className, item }: { className?: string; item: TProductSchema }) {
   const [imageUrl, setImageUrl] = React.useState<string>();
   React.useEffect(() => setImageUrl(item.imageUrl), []);
   const isFirstError = React.useRef(true);

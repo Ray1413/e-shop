@@ -4,14 +4,14 @@ import { Button, buttonVariants } from "@/components/shadcn/ui/button";
 import { cn } from "@/components/shadcn/lib/utils";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Link, useLocation, useNavigation, useSearchParams } from "react-router";
-import type { Pagination as PaginationType } from "@/lib/.server/loaders/product-list.loader";
+import type { TPaginationResponseSchema } from "@internal/common/api-product/schemas/pagination.schema.js";
 import { scrollToCategoryBreadcrumb } from "@/lib/utils/scrollToCategoryBreadcrumb";
 
 export default function PaginationBar({
   pagination,
   anchor,
 }: {
-  pagination: PaginationType;
+  pagination: TPaginationResponseSchema;
   anchor: React.RefObject<HTMLDivElement | null>;
 }) {
   const [, setSearchParams] = useSearchParams();

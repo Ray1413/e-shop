@@ -1,16 +1,12 @@
 import React from "react";
 import { matchPath } from "react-router";
 import { navItems } from "@/components/header";
-import { getProductList } from "@/lib/.server/services/product.service";
-
-export type Pagination = {
-  currentPage: number;
-  pageSize: number;
-  totalPage: number;
-  totalItem: number;
-};
-
-export const defaultPageSize = 20;
+import { productClient } from "@/lib/utils/openapi-clients";
+import {
+  ProductQuerySchema,
+  type TProductListResponseSchema,
+} from "@internal/common/api-product/schemas/product.schema.js";
+import { defaultPageSize } from "@internal/common/api-product/schemas/pagination.schema.js";
 
 export default async function productListLoader(request: Request) {
   const url = new URL(request.url);
@@ -26,26 +22,39 @@ export default async function productListLoader(request: Request) {
 
   const orderByString = url.searchParams.get("orderBy") || "";
   const [field, order] = orderByString.split(".");
-  const orderBy = {
-    [field ? field : "id"]: ["asc", "desc"].includes(order) ? order : "asc",
-  };
 
-  const { list, count } = await getProductList(categoryCode, {
-    searchKeyword: url.searchParams.get("keyword") || undefined,
-    take: defaultPageSize,
-    skip: (currentPage - 1) * defaultPageSize,
-    orderByInput: orderBy,
+  const sortFieldResult = ProductQuerySchema.shape.sortField.safeParse(field);
+  const sortField = sortFieldResult.success ? sortFieldResult.data : undefined;
+
+  const sortOrderResult = ProductQuerySchema.shape.sortOrder.safeParse(order);
+  const sortOrder = sortOrderResult.success ? sortOrderResult.data : undefined;
+
+  const { data, error } = await productClient.GET("/api/v1/products", {
+    params: {
+      query: {
+        categoryCode,
+        currentPage,
+        searchKeyword: url.searchParams.get("keyword") || "",
+        sortField,
+        sortOrder,
+      },
+    },
   });
 
-  const totalPage = count == 0 ? 0 : Math.floor(count / defaultPageSize) + 1;
-  currentPage = Math.min(currentPage, totalPage);
-
-  const pagination: Pagination = {
-    currentPage,
+  let list: TProductListResponseSchema["data"] = [];
+  let pagination: TProductListResponseSchema["pagination"] = {
+    currentPage: 1,
     pageSize: defaultPageSize,
-    totalPage,
-    totalItem: count,
+    totalItem: 0,
+    totalPage: 0,
   };
+
+  if (error) console.log(error);
+
+  if (data) {
+    list = data.data;
+    pagination = data.pagination;
+  }
 
   // await new Promise((res) => setTimeout(res, 1000));
 

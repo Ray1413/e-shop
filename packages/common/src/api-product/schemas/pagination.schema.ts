@@ -48,6 +48,8 @@ export const PaginationResponseSchema = z
   })
   .openapi("PaginationResponse");
 
+export type TPaginationResponseSchema = z.infer<typeof PaginationResponseSchema>;
+
 export const convertPaginaton = (paginationRequest: TPaginationRequestSchema) => {
   const pageSize = paginationRequest.pageSize || defaultPageSize;
   return {

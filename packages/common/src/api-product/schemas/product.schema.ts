@@ -12,6 +12,8 @@ export const ProductQuerySchema = z.object({
   sortField: ProductScalarFieldEnumSchema.extract(["name", "price", "averageRating"]).optional(),
 });
 
+export type TProductQuerySchema = z.infer<typeof ProductQuerySchema>;
+
 export const ProductModelSchemaPick = ProductModelSchema.pick({
   id: true,
   code: true,
@@ -28,9 +30,13 @@ export const ProductSchema = ProductModelSchemaPick.extend({
   price: z.string(),
 });
 
+export type TProductSchema = z.infer<typeof ProductSchema>;
+
 export const ProductListResponseSchema = z
   .object({
     data: ProductSchema.array(),
     pagination: PaginationResponseSchema,
   })
   .openapi("ProductListResponse");
+
+export type TProductListResponseSchema = z.infer<typeof ProductListResponseSchema>;
