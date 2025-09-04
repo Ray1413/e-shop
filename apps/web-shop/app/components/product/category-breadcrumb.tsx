@@ -8,12 +8,12 @@ import {
   BreadcrumbSeparator,
 } from "@/components/shadcn/ui/breadcrumb";
 import { useMatch, useSearchParams } from "react-router";
-import type { CategoryTreeItem } from "@/lib/schemas/category.schema";
+import type { TCategoryTreeSchema } from "@internal/common/api-product/schemas/category.schema.js";
 import { navItems } from "@/components/header";
 
-const flattenCategoryTree = (categoryTree: CategoryTreeItem[]) => {
+const flattenCategoryTree = (categoryTree: TCategoryTreeSchema[]) => {
   return categoryTree.reduce(
-    (result: CategoryTreeItem[], curr: CategoryTreeItem): CategoryTreeItem[] => {
+    (result: TCategoryTreeSchema[], curr: TCategoryTreeSchema): TCategoryTreeSchema[] => {
       return [...result, { ...curr, children: [] }, ...flattenCategoryTree(curr.children)];
     },
     [],
@@ -21,9 +21,9 @@ const flattenCategoryTree = (categoryTree: CategoryTreeItem[]) => {
 };
 
 const getBreadcrumbList = (
-  flatCategoryTree: CategoryTreeItem[],
-  categoryItem?: CategoryTreeItem,
-): CategoryTreeItem[] => {
+  flatCategoryTree: TCategoryTreeSchema[],
+  categoryItem?: TCategoryTreeSchema,
+): TCategoryTreeSchema[] => {
   if (categoryItem) {
     return [
       ...getBreadcrumbList(
@@ -36,7 +36,11 @@ const getBreadcrumbList = (
   return [];
 };
 
-export default function CategoryBreadcrumb({ categoryTree }: { categoryTree: CategoryTreeItem[] }) {
+export default function CategoryBreadcrumb({
+  categoryTree,
+}: {
+  categoryTree: TCategoryTreeSchema[];
+}) {
   const pathInfo = useMatch("/:firstSegment/:category?");
   const [searchParams] = useSearchParams();
   const searchKeyword = searchParams.get("keyword");

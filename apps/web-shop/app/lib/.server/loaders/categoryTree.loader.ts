@@ -1,16 +1,23 @@
 import { matchPath } from "react-router";
 import { navItems } from "@/components/header";
-import type { CategoryTreeItem } from "@/lib/schemas/category.schema";
-import { getCategoryTree } from "@/lib/.server/services/category.service";
+import type { TCategoryTreeSchema } from "@internal/common/api-product/schemas/category.schema.js";
+import { productClient } from "@/lib/utils/openapi-clients";
 
 export async function categoryTreeLoader(request: Request) {
   const pathInfo = matchPath("/:firstSegment/:category?", new URL(request.url).pathname);
   const mainCategoryCode = navItems.find((item) =>
     item.href.startsWith("/" + pathInfo?.params.firstSegment),
   )?.id;
-  let categoryTree: CategoryTreeItem[] = [];
+  const subCategoryCode = pathInfo?.params.category;
+  let categoryTree: TCategoryTreeSchema[] = [];
   if (mainCategoryCode) {
-    categoryTree = await getCategoryTree(mainCategoryCode, pathInfo?.params.category);
+    const { data, error } = await productClient.GET("/api/v1/categories/tree", {
+      params: {
+        query: { mainCategoryCode, subCategoryCode },
+      },
+    });
+    // if (error) console.log(error);
+    if (data) categoryTree = data;
   }
 
   // await new Promise((res) => setTimeout(res, 2000));

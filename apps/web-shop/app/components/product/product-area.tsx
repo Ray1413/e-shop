@@ -1,5 +1,5 @@
 import React from "react";
-import type { CategoryTreeItem } from "@/lib/schemas/category.schema";
+import type { TCategoryTreeSchema } from "@internal/common/api-product/schemas/category.schema.js";
 import CategoryPanel, { CategoryPanelSheet } from "@/components/product/category-panel";
 import CategoryBreadcrumb from "@/components/product/category-breadcrumb";
 
@@ -8,7 +8,7 @@ export default function ProductArea({
   categoryTree,
 }: {
   productContent?: React.ReactNode;
-  categoryTree: CategoryTreeItem[];
+  categoryTree: TCategoryTreeSchema[];
 }) {
   return (
     <div className="w-full max-w-6xl mx-auto">

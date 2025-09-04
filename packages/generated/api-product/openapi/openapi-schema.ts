@@ -62,6 +62,15 @@ export interface paths {
                         "application/json": components["schemas"]["CategoryTree"][];
                     };
                 };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
             };
         };
         put?: never;
@@ -105,6 +114,15 @@ export interface paths {
                         "application/json": components["schemas"]["ProductListResponse"];
                     };
                 };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
             };
         };
         put?: never;
@@ -132,6 +150,39 @@ export interface components {
             defaultOpen?: boolean;
             /** @description Category list */
             children: components["schemas"]["CategoryTree"][];
+        };
+        ErrorResponse: {
+            /** @description Custom error code */
+            code: string;
+            /** @description Error message */
+            message: string;
+            /**
+             * @description Validation Error. Error object returned by z.treeifyError(), detail: https://zod.dev/error-formatting#ztreeifyerror
+             * @example {
+             *       "errors": [
+             *         "Unrecognized key: \"extraKey\""
+             *       ],
+             *       "properties": {
+             *         "username": {
+             *           "errors": [
+             *             "Invalid input: expected string, received number"
+             *           ]
+             *         },
+             *         "favoriteNumbers": {
+             *           "errors": [],
+             *           "items": [
+             *             null,
+             *             {
+             *               "errors": [
+             *                 "Invalid input: expected number, received string"
+             *               ]
+             *             }
+             *           ]
+             *         }
+             *       }
+             *     }
+             */
+            treeifyError?: unknown;
         };
         PaginationResponse: {
             searchKeyword?: string;
@@ -178,6 +229,7 @@ export interface components {
     pathItems: never;
 }
 export type CategoryTree = components['schemas']['CategoryTree'];
+export type ErrorResponse = components['schemas']['ErrorResponse'];
 export type PaginationResponse = components['schemas']['PaginationResponse'];
 export type ProductListResponse = components['schemas']['ProductListResponse'];
 export type VersionInfo = components['schemas']['VersionInfo'];

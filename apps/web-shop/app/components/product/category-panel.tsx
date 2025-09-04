@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink, useMatch, useNavigation } from "react-router";
-import type { CategoryTreeItem } from "@/lib/schemas/category.schema";
+import type { TCategoryTreeSchema } from "@internal/common/api-product/schemas/category.schema.js";
 import {
   Collapsible,
   CollapsibleContent,
@@ -24,7 +24,7 @@ export default function CategoryPanel({
   categoryTree,
   openStateMap,
 }: {
-  categoryTree: CategoryTreeItem[];
+  categoryTree: TCategoryTreeSchema[];
   openStateMap?: OpenStateMap;
 }) {
   return (
@@ -50,7 +50,7 @@ export function Tree({
 }: {
   className?: string;
   isRoot?: boolean;
-  categoryTreeItem: CategoryTreeItem;
+  categoryTreeItem: TCategoryTreeSchema;
   openStateMap?: OpenStateMap;
 }) {
   const navigation = useNavigation();
@@ -136,7 +136,7 @@ const CategoryNavLink = ({
   );
 };
 
-export function CategoryPanelSheet({ categoryTree }: { categoryTree: CategoryTreeItem[] }) {
+export function CategoryPanelSheet({ categoryTree }: { categoryTree: TCategoryTreeSchema[] }) {
   const openStateMapRef = React.useRef<OpenStateMap>(new Map());
   const [open, setOpen] = React.useState(false);
   const navigation = useNavigation();

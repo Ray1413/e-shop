@@ -3,6 +3,7 @@ import { HTTPException } from "hono/http-exception";
 import { cors } from "hono/cors";
 import { setupOpenapi } from "@/lib/utils/setupOpenapi";
 import { v1Router } from "@/routes/_v1Router";
+import { createErrorResponseBody } from "@internal/common/utils/createErrorResponse.js";
 
 const app = new OpenAPIHono()
   /**
@@ -23,12 +24,17 @@ const app = new OpenAPIHono()
  * Error handling
  */
 app.onError((err, c) => {
-  console.log("err", err);
+  console.error("err", err);
   if (err instanceof HTTPException) {
     // Get the custom response
     return err.getResponse();
   }
-  return c.json({}, 500);
+
+  const errorResponseBody = createErrorResponseBody({
+    code: "500",
+    message: "(app.onError) Internal Server Error" + (err.message && `: ${err.message}`),
+  });
+  return c.json(errorResponseBody, 500);
 });
 
 /**

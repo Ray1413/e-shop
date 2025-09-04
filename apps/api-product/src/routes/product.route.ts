@@ -11,6 +11,7 @@ import {
   defaultSortField,
   defaultSortOrder,
 } from "@internal/common/api-product/schemas/pagination.schema.js";
+import { defaultErrorResponses } from "@internal/common/utils/hono/defaultErrorResponses.js";
 
 export const tags = ["Product"];
 
@@ -39,6 +40,7 @@ export const productRoute = createRouter()
           },
           description: "Get product list",
         },
+        ...defaultErrorResponses,
       },
     }),
 

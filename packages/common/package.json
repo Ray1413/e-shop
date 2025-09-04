@@ -24,6 +24,8 @@
   },
   "dependencies": {
     "@hono/zod-openapi": "catalog:",
-    "@internal/generated": "workspace:*"
+    "@internal/generated": "workspace:*",
+    "hono": "catalog:",
+    "openapi-fetch": "catalog:"
   }
 }

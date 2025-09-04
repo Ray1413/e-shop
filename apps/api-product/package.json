@@ -28,7 +28,7 @@
     "@internal/common": "workspace:*",
     "@internal/generated": "workspace:*",
     "@scalar/hono-api-reference": "^0.9.16",
-    "hono": "^4.9.4",
+    "hono": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

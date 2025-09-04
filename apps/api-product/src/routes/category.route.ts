@@ -5,6 +5,7 @@ import {
   CategoryTreeParamsSchema,
 } from "@internal/common/api-product/schemas/category.schema.js";
 import { getCategoryTree } from "@internal/common/api-product/services/category.service.js";
+import { defaultErrorResponses } from "@internal/common/utils/hono/defaultErrorResponses.js";
 
 export const tags = ["Category"];
 
@@ -33,6 +34,7 @@ export const categoryRoute = createRouter()
           },
           description: "Get category tree",
         },
+        ...defaultErrorResponses,
       },
     }),
     // Route handler

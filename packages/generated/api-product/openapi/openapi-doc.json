@@ -52,6 +52,50 @@
         ],
         "description": "Category tree list"
       },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Custom error code"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message"
+          },
+          "treeifyError": {
+            "nullable": true,
+            "description": "Validation Error. Error object returned by z.treeifyError(), detail: https://zod.dev/error-formatting#ztreeifyerror",
+            "example": {
+              "errors": [
+                "Unrecognized key: \"extraKey\""
+              ],
+              "properties": {
+                "username": {
+                  "errors": [
+                    "Invalid input: expected string, received number"
+                  ]
+                },
+                "favoriteNumbers": {
+                  "errors": [],
+                  "items": [
+                    null,
+                    {
+                      "errors": [
+                        "Invalid input: expected number, received string"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
       "PaginationResponse": {
         "type": "object",
         "properties": {
@@ -252,6 +296,16 @@
                 }
               }
             }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -350,6 +404,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProductListResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
