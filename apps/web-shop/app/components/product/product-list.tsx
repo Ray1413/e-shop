@@ -6,6 +6,7 @@ import type { TProductSchema } from "@internal/common/api-product/schemas/produc
 import { Star, StarHalf } from "lucide-react";
 import { useNavigation } from "react-router";
 import { cn } from "@/components/shadcn/lib/utils";
+import ProductSortingSelect from "@/components/product/product-sorting-select";
 
 export default function ProductList({
   pagination,
@@ -20,7 +21,12 @@ export default function ProductList({
 
   return (
     <div ref={anchorRef}>
-      <PaginationBar pagination={pagination} anchor={anchorRef} />
+      <div className="flex flex-wrap">
+        <ProductSortingSelect pagination={pagination} />
+        <div className="ml-auto">
+          <PaginationBar pagination={pagination} anchor={anchorRef} />
+        </div>
+      </div>
       <Separator className="my-3" />
       {isNavigating ? (
         <div className="animate-pulse text-lg text-center">Loading...</div>

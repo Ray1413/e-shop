@@ -1,7 +1,7 @@
 import { matchPath } from "react-router";
 import { navItems } from "@/components/header";
 import type { TCategoryTreeSchema } from "@internal/common/api-product/schemas/category.schema.js";
-import { productClient } from "@/lib/utils/openapi-clients";
+import { productClient } from "@/lib/.server/openapi-clients";
 
 export async function categoryTreeLoader(request: Request) {
   const pathInfo = matchPath("/:firstSegment/:category?", new URL(request.url).pathname);

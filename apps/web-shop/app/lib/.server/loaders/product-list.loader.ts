@@ -1,7 +1,7 @@
 import React from "react";
 import { matchPath } from "react-router";
 import { navItems } from "@/components/header";
-import { productClient } from "@/lib/utils/openapi-clients";
+import { productClient } from "@/lib/.server/openapi-clients";
 import {
   ProductQuerySchema,
   type TProductListResponseSchema,
