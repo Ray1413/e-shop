@@ -13,13 +13,14 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       "@tanem/react-nprogress",
-      "@generated-prisma/client",
       "embla-carousel-autoplay",
       "embla-carousel-react",
       "lucide-react",
       "class-variance-authority",
       "clsx",
       "tailwind-merge",
+      "zod",
+      "@hono/zod-openapi",
       ...fs.readdirSync("node_modules/@radix-ui").map((dirname) => path.join("@radix-ui", dirname)),
     ],
   },

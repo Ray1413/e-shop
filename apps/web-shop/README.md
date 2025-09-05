@@ -38,20 +38,6 @@ or
 npm install
 ```
 
-### Generate Prisma Client
-
-[Prisma Docs](https://www.prisma.io/docs/orm/prisma-client/setup-and-configuration/generating-prisma-client)
-
-```bash
-pnpm db:generate
-```
-
-or
-
-```bash
-npm run db:generate
-```
-
 ### Development
 
 Start the development server with HMR:
