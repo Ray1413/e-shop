@@ -1,6 +1,6 @@
 {
   "name": "api-product",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "private": true,
   "engines": {
@@ -9,12 +9,11 @@
   },
   "scripts": {
     "dev": "pnpm dev:tsdown",
-    "dev:tsx": "tsx watch --clear-screen=false server.ts",
-    "dev:tsup": "tsup  --watch ./src --watch server.ts",
-    "dev:tsdown": "tsdown --watch ./src --watch server.ts",
+    "dev:tsup": "dotenvx run -f .env.local -f .env -- tsup  --watch ./src --watch server.ts",
+    "dev:tsdown": "dotenvx run -f .env.local -f .env -- tsdown --watch ./src --watch server.ts",
     "build": "pnpm build:tsdown",
-    "build:tsup": "tsup",
-    "build:tsdown": "tsdown",
+    "build:tsup": "dotenvx run -f .env.local -f .env -- tsup",
+    "build:tsdown": "dotenvx run -f .env.local -f .env -- tsdown",
     "start": "node dist/server.js",
     "generate": "pnpm generate-openapi",
     "generate-openapi": "tsx generate-openapi.ts",
@@ -22,6 +21,7 @@
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^8.1.0",
+    "@dotenvx/dotenvx": "^1.49.0",
     "@hono/node-server": "^1.19.0",
     "@hono/swagger-ui": "^0.5.2",
     "@hono/zod-openapi": "catalog:",

@@ -8,8 +8,8 @@
     "pnpm": ">=10"
   },
   "scripts": {
-    "build": "react-router build",
-    "dev": "react-router dev",
+    "build": "dotenvx run -f .env.local -f .env -- react-router build",
+    "dev": "dotenvx run -f .env.local -f .env -- react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "serve": "npx serve ./build/client",
     "preview": "npm run build && npm run start",
@@ -17,6 +17,7 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
+    "@dotenvx/dotenvx": "^1.49.0",
     "@hono/zod-openapi": "catalog:",
     "@hookform/resolvers": "^5.2.1",
     "@internal/common": "workspace:*",

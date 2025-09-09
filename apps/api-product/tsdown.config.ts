@@ -1,5 +1,8 @@
-import { getFullVersion } from "@internal/common/utils/getFullVersion.js";
 import { defineConfig } from "tsdown";
+import { getFullVersion } from "@internal/common/utils/getFullVersion.js";
+import { checkEnv } from "./checkEnv";
+
+const envObj = checkEnv();
 
 const fullVersion = await getFullVersion();
 
@@ -13,7 +16,8 @@ export default defineConfig((options) => {
     skipNodeModulesBundle: true,
     onSuccess: !options.watch ? undefined : "node dist/server.js",
     env: {
-      __APP_VERSION__: fullVersion,
+      ...Object.entries(envObj).reduce((pre, curr) => ({ ...pre, [`${curr[0]}`]: curr[1] }), {}),
+      [`${"APP_VERSION" satisfies keyof typeof envObj}`]: fullVersion,
     },
   };
 });

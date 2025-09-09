@@ -1,5 +1,8 @@
 import "tsx";
 import { defineConfig } from "tsup";
+import { checkEnv } from "./checkEnv";
+
+const envObj = checkEnv();
 
 const { getFullVersion } = await import("@internal/common/utils/getFullVersion.js");
 const fullVersion = await getFullVersion();
@@ -15,7 +18,14 @@ export default defineConfig((options) => {
     onSuccess: !options.watch ? undefined : "node dist/server.js",
     esbuildOptions(options, context) {
       options.define = {
-        "process.env.__APP_VERSION__": JSON.stringify(fullVersion),
+        ...Object.entries(envObj).reduce(
+          (pre, curr) => ({
+            ...pre,
+            [`process.env.${curr[0]}`]: JSON.stringify(curr[1]),
+          }),
+          {},
+        ),
+        [`process.env.${"APP_VERSION" satisfies keyof typeof envObj}`]: JSON.stringify(fullVersion),
       };
     },
   };

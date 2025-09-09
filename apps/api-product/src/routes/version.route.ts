@@ -30,7 +30,6 @@ export const versionRoute = createRouter()
     }),
     // route handle
     async (c) => {
-      // 'process.env.__APP_VERSION__' will be replaced at build time, see tsup.config.ts for details.
-      return c.json({ version: process.env.__APP_VERSION__ || "0.0.0" }, 200);
+      return c.json({ version: process.env.APP_VERSION }, 200);
     },
   );
